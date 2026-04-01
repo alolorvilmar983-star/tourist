@@ -1,0 +1,65 @@
+erDiagram
+
+    USER {
+        int user_id PK
+        string name
+        string email
+        string password
+        string role
+    }
+
+    TOURIST_SPOT {
+        int spot_id PK
+        string name
+        string description
+        int location_id FK
+        int category_id FK
+        int created_by FK
+    }
+
+    LOCATION {
+        int location_id PK
+        string country
+        string city
+        string address
+        float latitude
+        float longitude
+    }
+
+    CATEGORY {
+        int category_id PK
+        string name
+        string description
+    }
+
+    REVIEW {
+        int review_id PK
+        int user_id FK
+        int spot_id FK
+        int rating
+        string comment
+        date date_posted
+    }
+
+    PHOTO {
+        int photo_id PK
+        int spot_id FK
+        string image_url
+        string caption
+    }
+
+    FAVORITE {
+        int favorite_id PK
+        int user_id FK
+        int spot_id FK
+        date date_added
+    }
+
+    USER ||--o{ TOURIST_SPOT : creates
+    LOCATION ||--o{ TOURIST_SPOT : has
+    CATEGORY ||--o{ TOURIST_SPOT : classifies
+    USER ||--o{ REVIEW : writes
+    TOURIST_SPOT ||--o{ REVIEW : receives
+    TOURIST_SPOT ||--o{ PHOTO : has
+    USER ||--o{ FAVORITE : saves
+    TOURIST_SPOT ||--o{ FAVORITE : saved_in
